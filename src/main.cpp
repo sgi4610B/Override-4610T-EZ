@@ -1,5 +1,7 @@
 #include "main.h"
-
+#include "EZ-Template/api.hpp"
+#include "autons.hpp"
+#include "subsystems.hpp"
 /////
 // For installation, upgrading, documentations, and tutorials, check out our website!
 // https://ez-robotics.github.io/EZ-Template/
@@ -8,12 +10,13 @@
 // Chassis constructor
 ez::Drive chassis(
     // These are your drive motors, the first motor is used for sensing!
-    {1, 2, 3},     // Left Chassis Ports (negative port will reverse it!)
-    {-4, -5, -6},  // Right Chassis Ports (negative port will reverse it!)
+    {-15, 5},     // 15 was marked as true Left Chassis Ports (negative port will reverse it!)
+    {16, 6},  // Right Chassis Ports (negative port will reverse it!)
 
-    7,      // IMU Port
-    4.125,  // Wheel Diameter (Remember, 4" wheels without screw holes are actually 4.125!)
-    343);   // Wheel RPM = cartridge * (motor gear / wheel gear)
+    21,      // IMU Port
+    2.75,  // Wheel Diameter (Remember, 4" wheels without screw holes are actually 4.125!)
+    343);   // IDK Wheel RPM = cartridge * (motor gear / wheel gear)
+    //Motor gear / wheel gear = 36.0 / 48.0
 
 // Uncomment the trackers you're using here!
 // - `8` and `9` are smart ports (making these negative will reverse the sensor)
@@ -58,8 +61,8 @@ void initialize() {
 
   // Autonomous Selector using LLEMU
   ez::as::auton_selector.autons_add({
-      {"Drive\n\nDrive forward and come back", drive_example},
-      {"Turn\n\nTurn 3 times.", turn_example},
+      {"Drive\n\nTurn 90", turn_example},
+      {"Drive example", drive_example},
       {"Drive and Turn\n\nDrive forward, turn, come back", drive_and_turn},
       {"Drive and Turn\n\nSlow down during drive", wait_until_change_speed},
       {"Swing Turn\n\nSwing in an 'S' curve", swing_example},
@@ -99,7 +102,7 @@ void disabled() {
  * starts.
  */
 void competition_initialize() {
-  // . . .
+  // lift and claw setup stuff
 }
 
 /**
@@ -248,14 +251,52 @@ void opcontrol() {
     ez_template_extras();
 
     chassis.opcontrol_tank();  // Tank control
-    // chassis.opcontrol_arcade_standard(ez::SPLIT);   // Standard split arcade
+    chassis.opcontrol_arcade_standard(ez::SPLIT);   // Standard split arcade
     // chassis.opcontrol_arcade_standard(ez::SINGLE);  // Standard single arcade
     // chassis.opcontrol_arcade_flipped(ez::SPLIT);    // Flipped split arcade
     // chassis.opcontrol_arcade_flipped(ez::SINGLE);   // Flipped single arcade
 
     // . . .
     // Put more user control code here!
-    // . . .
+    if (master.get_digital(DIGITAL_R2)) {
+      //bool liftVar = true;
+      //lift.move(127);
+    } 
+    else if (master.get_digital(DIGITAL_R1)) {
+      //bool liftVar = true;
+      //lift.move(-127);
+    } 
+    else if (master.get_digital(DIGITAL_A)){
+      //bool liftVar = true;
+      //lift.move_absolute(1200, 70);
+    }
+    else {
+      //bool liftVar = false;
+      //lift.set_brake_mode(MOTOR_BRAKE_HOLD);
+      //lift.brake();
+      /*pulse_up();
+      lift.brake();*/
+
+      // FIX LATER
+
+    }
+
+    if (master.get_digital(DIGITAL_L1)) {
+      //toggleLeft.move(-127);
+      //toggleRight.move(127);
+    } 
+    else {
+      //toggleLeft.set_brake_mode(MOTOR_BRAKE_BRAKE);
+      //toggleRight.set_brake_mode(MOTOR_BRAKE_BRAKE);
+      //toggleLeft.brake();
+      //toggleRight.brake();
+
+      //FIX THIS
+    }
+
+    //claw.button_toggle(master.get_digital(DIGITAL_L2));
+    
+    //doinker.button_toggle(master.get_digital(DIGITAL_UP));
 
     pros::delay(ez::util::DELAY_TIME);  // This is used for timer calculations!  Keep this ez::util::DELAY_TIME
   }
